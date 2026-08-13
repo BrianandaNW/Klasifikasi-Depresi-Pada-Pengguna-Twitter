@@ -142,11 +142,17 @@ def inject_css():
             backdrop-filter: blur(6px);
         }
 
+        /* Warna teks di dalam glass-card dipatok eksplisit agar tidak
+           pernah mewarisi putih dari elemen lain (mis. sidebar). */
+        .glass-card, .glass-card * {
+            color: var(--ink);
+        }
+
         .section-label {
             font-size: 0.72rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
-            color: var(--gold);
+            color: var(--gold) !important;
             font-weight: 700;
             margin-bottom: 0.4rem;
         }
@@ -155,7 +161,55 @@ def inject_css():
             font-family: 'Fraunces', serif;
             font-size: 1.5rem;
             font-weight: 500;
+            color: var(--ink) !important;
             margin-bottom: 0.3rem;
+        }
+
+        /* ---------- STEP NUMBER BADGE (mis. "01") ---------- */
+        .step-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .step-badge.teal {
+            background: var(--deep-teal);
+            color: #f6f4ef !important;
+        }
+        .step-badge.gold {
+            background: var(--gold);
+            color: #14181f !important;
+        }
+
+        /* ---------- ALUR ANALISIS: daftar langkah ---------- */
+        .flow-step {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 0.9rem;
+        }
+        .flow-step .flow-num {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            color: var(--gold) !important;
+            flex-shrink: 0;
+            width: 1.4rem;
+        }
+        .flow-step .flow-title {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--ink) !important;
+            margin-bottom: 0.15rem;
+        }
+        .flow-step .flow-desc {
+            font-size: 0.8rem;
+            color: var(--ink-soft) !important;
+            line-height: 1.6;
+            margin: 0;
         }
 
         /* ---------- TEXTAREA ---------- */
@@ -458,9 +512,7 @@ def main():
         st.markdown('<div class="glass-card">', unsafe_allow_html=True)
         st.markdown(
             '<div style="display:flex; align-items:center; gap:0.7rem; margin-bottom:0.6rem;">'
-            '<div style="width:34px; height:34px; border-radius:50%; background:var(--deep-teal); '
-            'color:#f6f4ef; display:flex; align-items:center; justify-content:center; '
-            'font-family:Fraunces,serif; font-weight:600; font-size:1rem; flex-shrink:0;">01</div>'
+            '<div class="step-badge teal">01</div>'
             '<div><div class="section-label" style="margin-bottom:0.1rem;">Langkah Pertama</div>'
             '<div class="section-title" style="margin-bottom:0;">Tulis atau tempel teks</div></div>'
             '</div>',
@@ -496,9 +548,7 @@ def main():
         st.markdown('<div class="glass-card" style="height:100%;">', unsafe_allow_html=True)
         st.markdown(
             '<div style="display:flex; align-items:center; gap:0.7rem; margin-bottom:0.6rem;">'
-            '<div style="width:34px; height:34px; border-radius:50%; background:var(--gold); '
-            'color:#14181f; display:flex; align-items:center; justify-content:center; '
-            'font-family:Fraunces,serif; font-weight:600; font-size:1.1rem; flex-shrink:0;">✦</div>'
+            '<div class="step-badge gold">✦</div>'
             '<div><div class="section-label" style="margin-bottom:0.1rem;">Bagaimana Cara Kerjanya</div>'
             '<div class="section-title" style="margin-bottom:0;">Alur Analisis</div></div>'
             '</div>',
@@ -514,11 +564,10 @@ def main():
 
         for num, title, desc in steps:
             st.markdown(
-                f'<div style="display:flex; gap:0.8rem; margin-bottom:0.9rem;">'
-                f'<div style="font-family:Fraunces,serif; font-size:1.1rem; color:var(--gold); '
-                f'flex-shrink:0; width:1.4rem;">{num}</div>'
-                f'<div><div style="font-weight:600; font-size:0.92rem; margin-bottom:0.15rem;">{title}</div>'
-                f'<div class="footnote" style="margin:0;">{desc}</div></div>'
+                f'<div class="flow-step">'
+                f'<div class="flow-num">{num}</div>'
+                f'<div><div class="flow-title">{title}</div>'
+                f'<p class="flow-desc">{desc}</p></div>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
